@@ -1,0 +1,225 @@
+{
+  "mutants": 48,
+  "killed_by_any": 32,
+  "strategies": {
+    "sample": {
+      "detection_rate": 0.292,
+      "detection_rate_killable": 0.438,
+      "median_tests_to_detect": 1
+    },
+    "random": {
+      "detection_rate": 0.396,
+      "detection_rate_killable": 0.594,
+      "median_tests_to_detect": 2
+    },
+    "edge": {
+      "detection_rate": 0.597,
+      "detection_rate_killable": 0.896,
+      "median_tests_to_detect": 2.0
+    },
+    "bandit": {
+      "detection_rate": 0.604,
+      "detection_rate_killable": 0.906,
+      "median_tests_to_detect": 2
+    }
+  },
+  "by_op": {
+    "avg_to_sum_over_count": {
+      "n": 1,
+      "sample": 1.0,
+      "random": 1.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "between_exclusive_end": {
+      "n": 1,
+      "sample": 0.0,
+      "random": 0.33,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "boundary_off_by_one": {
+      "n": 6,
+      "sample": 0.33,
+      "random": 0.33,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "concat_to_concat_ws": {
+      "n": 1,
+      "sample": 1.0,
+      "random": 1.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "count_col_to_star": {
+      "n": 2,
+      "sample": 0.5,
+      "random": 1.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "drop_coalesce": {
+      "n": 1,
+      "sample": 1.0,
+      "random": 1.0,
+      "edge": 0.67,
+      "bandit": 1.0
+    },
+    "drop_count_distinct": {
+      "n": 1,
+      "sample": 1.0,
+      "random": 1.0,
+      "edge": 0.33,
+      "bandit": 1.0
+    },
+    "drop_nullif_guard": {
+      "n": 1,
+      "sample": 0.0,
+      "random": 0.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "drop_order_tiebreaker": {
+      "n": 1,
+      "sample": 0.0,
+      "random": 0.0,
+      "edge": 0.33,
+      "bandit": 0.0
+    },
+    "drop_upper": {
+      "n": 1,
+      "sample": 1.0,
+      "random": 1.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "flip_null_order": {
+      "n": 9,
+      "sample": 0.11,
+      "random": 0.11,
+      "edge": 0.11,
+      "bandit": 0.11
+    },
+    "int_div_swap": {
+      "n": 5,
+      "sample": 0.8,
+      "random": 1.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "is_null_to_eq_null": {
+      "n": 1,
+      "sample": 0.0,
+      "random": 1.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "join_eq_to_nullsafe": {
+      "n": 7,
+      "sample": 0.0,
+      "random": 0.0,
+      "edge": 0.0,
+      "bandit": 0.0
+    },
+    "left_to_inner_join": {
+      "n": 2,
+      "sample": 0.0,
+      "random": 1.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "like_to_ilike": {
+      "n": 1,
+      "sample": 0.0,
+      "random": 0.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    },
+    "not_in_filters_nulls": {
+      "n": 1,
+      "sample": 0.0,
+      "random": 0.67,
+      "edge": 0.67,
+      "bandit": 1.0
+    },
+    "rank_vs_row_number": {
+      "n": 2,
+      "sample": 0.0,
+      "random": 0.0,
+      "edge": 0.33,
+      "bandit": 0.17
+    },
+    "round_half_even": {
+      "n": 1,
+      "sample": 0.0,
+      "random": 0.0,
+      "edge": 0.0,
+      "bandit": 0.33
+    },
+    "trim_string_compare": {
+      "n": 2,
+      "sample": 0.0,
+      "random": 0.0,
+      "edge": 1.0,
+      "bandit": 0.67
+    },
+    "union_to_union_all": {
+      "n": 1,
+      "sample": 1.0,
+      "random": 0.0,
+      "edge": 1.0,
+      "bandit": 1.0
+    }
+  },
+  "never_detected": [
+    "revenue_by_region:flip_null_order",
+    "revenue_by_region:join_eq_to_nullsafe",
+    "top_customers:flip_null_order",
+    "top_customers:flip_null_order",
+    "top_customers:join_eq_to_nullsafe",
+    "customers_without_orders:join_eq_to_nullsafe",
+    "orders_per_customer:join_eq_to_nullsafe",
+    "monthly_revenue:flip_null_order",
+    "payment_ratio:join_eq_to_nullsafe",
+    "rank_orders:flip_null_order",
+    "first_order:flip_null_order",
+    "first_order:flip_null_order",
+    "first_order:rank_vs_row_number",
+    "days_to_pay:join_eq_to_nullsafe",
+    "credit_utilisation:join_eq_to_nullsafe",
+    "credit_ranking:flip_null_order"
+  ],
+  "bandit_arms": {
+    "0": {
+      "mix": 0.245,
+      "nulls": 0.193,
+      "boundaries": 0.075,
+      "ties": 0.176,
+      "zeros_signs": 0.176,
+      "strings": 0.075,
+      "empty": 0.141,
+      "random": 0.168
+    },
+    "1": {
+      "mix": 0.229,
+      "nulls": 0.163,
+      "boundaries": 0.135,
+      "ties": 0.25,
+      "zeros_signs": 0.134,
+      "strings": 0.141,
+      "empty": 0.104,
+      "random": 0.074
+    },
+    "2": {
+      "mix": 0.207,
+      "nulls": 0.1,
+      "boundaries": 0.187,
+      "ties": 0.156,
+      "zeros_signs": 0.075,
+      "strings": 0.073,
+      "empty": 0.078,
+      "random": 0.273
+    }
+  }
+}

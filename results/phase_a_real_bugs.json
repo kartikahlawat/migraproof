@@ -1,0 +1,304 @@
+[
+  {
+    "query": "revenue_by_region",
+    "translation": "SELECT c.region, SUM(o.amount) AS revenue, COUNT(*) AS n FROM orders AS o JOIN customers AS c ON o.cust_id = c.cust_id WHERE o.status <> 'cancelled' GROUP BY c.region ORDER BY revenue DESC NULLS FIRST",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "top_customers",
+    "translation": "SELECT c.cust_id, c.name, SUM(o.amount) AS total FROM customers AS c JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id, c.name ORDER BY total DESC NULLS FIRST, c.cust_id NULLS LAST LIMIT 5",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "avg_units_per_status",
+    "translation": "SELECT status, SUM(qty) / COUNT(*) AS avg_units FROM orders GROUP BY status",
+    "bug": true,
+    "precision_warning": null,
+    "caught_by": {
+      "sample": 1,
+      "edge": 8,
+      "random": 1
+    },
+    "strategy": "random",
+    "tests": 1,
+    "reason": "different rows: 1 vs 1 rows; only in source [('returned', 0.0)]; only in target [('returned', 0.5)]",
+    "kind": "rows",
+    "counterexample": {
+      "orders": [
+        [
+          "9",
+          "None",
+          "2026-11-12",
+          "returned",
+          "0",
+          "None",
+          "1"
+        ],
+        [
+          "3",
+          "None",
+          "2025-10-18",
+          "returned",
+          "0",
+          "None",
+          "0"
+        ]
+      ]
+    },
+    "rows": 2,
+    "source_out": "[('returned', 0)]",
+    "target_out": "[('returned', 0.5)]"
+  },
+  {
+    "query": "unpaid_shipped_orders",
+    "translation": "SELECT order_id, amount FROM orders WHERE NOT order_id IN (SELECT order_id FROM payments) AND status = 'shipped'",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "customers_without_orders",
+    "translation": "SELECT c.cust_id FROM customers AS c LEFT JOIN orders AS o ON o.cust_id = c.cust_id WHERE o.order_id IS NULL",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "net_amount",
+    "translation": "SELECT order_id, amount * (1 - COALESCE(discount, 0) / 100) AS net FROM orders WHERE amount > 100",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "orders_per_customer",
+    "translation": "SELECT c.cust_id, COUNT(o.order_id) AS n_orders FROM customers AS c LEFT JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "monthly_revenue",
+    "translation": "SELECT DATE_TRUNC('MONTH', order_date) AS m, SUM(amount) AS rev FROM orders GROUP BY 1 ORDER BY 1 NULLS LAST",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "payment_ratio",
+    "translation": "SELECT o.order_id, SUM(p.paid) / NULLIF(o.amount, 0) AS ratio FROM orders AS o JOIN payments AS p ON p.order_id = o.order_id GROUP BY o.order_id, o.amount",
+    "bug": false,
+    "precision_warning": [
+      "[(1, Decimal('0.00469110854503464203'))]",
+      "[(1, Decimal('0.004691108545035'))]"
+    ],
+    "caught_by": {}
+  },
+  {
+    "query": "value_band",
+    "translation": "SELECT order_id, CASE WHEN amount >= 1000 THEN 'high' WHEN amount >= 100 THEN 'mid' ELSE 'low' END AS band FROM orders",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "segment_counts",
+    "translation": "SELECT segment, COUNT(*) AS n, COUNT(credit_limit) AS with_limit FROM customers GROUP BY segment",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "rank_orders",
+    "translation": "SELECT order_id, cust_id, RANK() OVER (PARTITION BY cust_id ORDER BY amount DESC NULLS FIRST) AS rk FROM orders",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "first_order",
+    "translation": "SELECT cust_id, order_id FROM (SELECT cust_id, order_id, ROW_NUMBER() OVER (PARTITION BY cust_id ORDER BY order_date NULLS LAST, order_id NULLS LAST) AS rn FROM orders) AS t WHERE rn = 1",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "days_to_pay",
+    "translation": "SELECT p.pay_id, p.pay_date - o.order_date AS days FROM payments AS p JOIN orders AS o ON o.order_id = p.order_id",
+    "bug": true,
+    "precision_warning": null,
+    "caught_by": {
+      "sample": 1,
+      "edge": 1,
+      "random": 1
+    },
+    "strategy": "edge",
+    "tests": 1,
+    "reason": "different rows: 1 vs 1 rows; only in source [(7.0, 767.0)]; only in target [(7.0, '767 days, 0:00:00')]",
+    "kind": "rows",
+    "counterexample": {
+      "orders": [
+        [
+          "3",
+          "None",
+          "2025-01-10",
+          "a",
+          "0",
+          "None",
+          "0"
+        ]
+      ],
+      "payments": [
+        [
+          "7",
+          "3",
+          "2027-02-16",
+          "None",
+          "None"
+        ]
+      ]
+    },
+    "rows": 2,
+    "source_out": "[(7, 767)]",
+    "target_out": "[(7, datetime.timedelta(days=767))]"
+  },
+  {
+    "query": "orders_by_weekday",
+    "translation": "SELECT EXTRACT(DOW FROM order_date) AS dow, COUNT(*) AS n FROM orders GROUP BY 1",
+    "bug": true,
+    "precision_warning": null,
+    "caught_by": {
+      "sample": 1,
+      "edge": 1,
+      "random": 1
+    },
+    "strategy": "edge",
+    "tests": 1,
+    "reason": "different rows: 1 vs 1 rows; only in source [(5.0, 1.0)]; only in target [(6.0, 1.0)]",
+    "kind": "rows",
+    "counterexample": {
+      "orders": [
+        [
+          "3",
+          "None",
+          "2025-01-10",
+          "a",
+          "0",
+          "None",
+          "0"
+        ]
+      ]
+    },
+    "rows": 1,
+    "source_out": "[(Decimal('5'), 1)]",
+    "target_out": "[(6, 1)]"
+  },
+  {
+    "query": "name_prefix",
+    "translation": "SELECT SUBSTRING(name, 1, 4) AS prefix, COUNT(*) AS n FROM customers GROUP BY 1",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "north_regions",
+    "translation": "SELECT UPPER(region) AS r, COUNT(*) AS n FROM customers WHERE region LIKE 'n%' GROUP BY 1",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "h2_2025_orders",
+    "translation": "SELECT COUNT(*) AS n FROM orders WHERE order_date BETWEEN CAST('2025-06-01' AS DATE) AND CAST('2025-12-31' AS DATE)",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "credit_utilisation",
+    "translation": "SELECT c.cust_id, ROUND(SUM(o.amount) / c.credit_limit * 100, 1) AS util_pct FROM customers AS c JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id, c.credit_limit",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "avg_discount",
+    "translation": "SELECT AVG(discount) AS avg_disc FROM orders",
+    "bug": false,
+    "precision_warning": [
+      "[(Decimal('9.7191011235955056'),)]",
+      "[(Decimal('9.719101'),)]"
+    ],
+    "caught_by": {}
+  },
+  {
+    "query": "payment_methods",
+    "translation": "SELECT COUNT(DISTINCT method) AS m FROM payments",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "key_accounts",
+    "translation": "SELECT cust_id FROM customers WHERE segment = 'enterprise' UNION SELECT cust_id FROM orders WHERE amount > 1000",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "half_qty",
+    "translation": "SELECT order_id, qty / 2 AS half FROM orders WHERE qty > 1",
+    "bug": true,
+    "precision_warning": null,
+    "caught_by": {
+      "sample": 1,
+      "edge": 12,
+      "random": 1
+    },
+    "strategy": "edge",
+    "tests": 12,
+    "reason": "different rows: 1 vs 1 rows; only in source [(2.0, 3.0)]; only in target [(2.0, 3.5)]",
+    "kind": "rows",
+    "counterexample": {
+      "orders": [
+        [
+          "2",
+          "None",
+          "2025-08-10",
+          "a",
+          "0",
+          "None",
+          "7"
+        ]
+      ]
+    },
+    "rows": 1,
+    "source_out": "[(2, 3)]",
+    "target_out": "[(2, 3.5)]"
+  },
+  {
+    "query": "credit_ranking",
+    "translation": "SELECT cust_id, credit_limit FROM customers ORDER BY credit_limit NULLS LAST, cust_id NULLS LAST",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "repeat_buyers",
+    "translation": "SELECT cust_id, COUNT(*) AS n FROM orders GROUP BY cust_id HAVING COUNT(*) >= 2",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  },
+  {
+    "query": "customer_label",
+    "translation": "SELECT cust_id, name || '-' || region AS label FROM customers",
+    "bug": false,
+    "precision_warning": null,
+    "caught_by": {}
+  }
+]

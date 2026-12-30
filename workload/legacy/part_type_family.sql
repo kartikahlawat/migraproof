@@ -1,0 +1,1 @@
+SELECT SUBSTRING(p_type FROM 0 FOR 6) AS family, COUNT(*) AS parts FROM part GROUP BY 1 ORDER BY 1

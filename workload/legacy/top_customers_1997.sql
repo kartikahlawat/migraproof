@@ -1,0 +1,1 @@
+SELECT c_custkey, c_name, SUM(o_totalprice) AS spend FROM customer JOIN orders ON o_custkey = c_custkey WHERE o_orderdate BETWEEN DATE '1997-01-01' AND DATE '1997-12-31' GROUP BY c_custkey, c_name ORDER BY spend DESC, c_custkey LIMIT 10

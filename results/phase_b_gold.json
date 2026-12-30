@@ -1,0 +1,22 @@
+[
+  {
+    "query": "avg_units_per_status",
+    "gold": "SELECT status, SUM(qty) DIV COUNT(*) AS avg_units FROM orders GROUP BY status",
+    "verified": true
+  },
+  {
+    "query": "half_qty",
+    "gold": "SELECT order_id, qty DIV 2 AS half FROM orders WHERE qty > 1",
+    "verified": true
+  },
+  {
+    "query": "orders_by_weekday",
+    "gold": "SELECT DAYOFWEEK(order_date) - 1 AS dow, COUNT(*) AS n FROM orders GROUP BY 1",
+    "verified": true
+  },
+  {
+    "query": "days_to_pay",
+    "gold": "SELECT p.pay_id, DATEDIFF(p.pay_date, o.order_date) AS days FROM payments AS p JOIN orders AS o ON o.order_id = p.order_id",
+    "verified": true
+  }
+]

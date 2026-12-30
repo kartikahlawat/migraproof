@@ -1,0 +1,2930 @@
+[
+  {
+    "query": "revenue_by_region",
+    "op": "flip_null_order",
+    "site": 0,
+    "sql": "SELECT c.region, SUM(o.amount) AS revenue, COUNT(*) AS n FROM orders AS o JOIN customers AS c ON o.cust_id = c.cust_id WHERE o.status <> 'cancelled' GROUP BY c.region ORDER BY revenue DESC",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "revenue_by_region",
+    "op": "join_eq_to_nullsafe",
+    "site": 0,
+    "sql": "SELECT c.region, SUM(o.amount) AS revenue, COUNT(*) AS n FROM orders AS o JOIN customers AS c ON o.cust_id IS NOT DISTINCT FROM c.cust_id WHERE o.status <> 'cancelled' GROUP BY c.region ORDER BY revenue DESC NULLS FIRST",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "top_customers",
+    "op": "drop_order_tiebreaker",
+    "site": 0,
+    "sql": "SELECT c.cust_id, c.name, SUM(o.amount) AS total FROM customers AS c JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id, c.name ORDER BY total DESC NULLS FIRST LIMIT 5",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": true,
+        "tests": 21,
+        "arm": "mix"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "top_customers",
+    "op": "flip_null_order",
+    "site": 0,
+    "sql": "SELECT c.cust_id, c.name, SUM(o.amount) AS total FROM customers AS c JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id, c.name ORDER BY total DESC, c.cust_id NULLS LAST LIMIT 5",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "top_customers",
+    "op": "flip_null_order",
+    "site": 1,
+    "sql": "SELECT c.cust_id, c.name, SUM(o.amount) AS total FROM customers AS c JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id, c.name ORDER BY total DESC NULLS FIRST, c.cust_id LIMIT 5",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "top_customers",
+    "op": "join_eq_to_nullsafe",
+    "site": 0,
+    "sql": "SELECT c.cust_id, c.name, SUM(o.amount) AS total FROM customers AS c JOIN orders AS o ON o.cust_id IS NOT DISTINCT FROM c.cust_id GROUP BY c.cust_id, c.name ORDER BY total DESC NULLS FIRST, c.cust_id NULLS LAST LIMIT 5",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "avg_units_per_status",
+    "op": "int_div_swap",
+    "site": 0,
+    "sql": "SELECT status, SUM(qty) / COUNT(*) AS avg_units FROM orders GROUP BY status",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 9,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 7,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 11,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 11,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 18,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 7,
+        "arm": "nulls"
+      }
+    ]
+  },
+  {
+    "query": "unpaid_shipped_orders",
+    "op": "trim_string_compare",
+    "site": 0,
+    "sql": "SELECT order_id, amount FROM orders WHERE NOT order_id IN (SELECT order_id FROM payments) AND TRIM(status) = 'shipped'",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 13,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 14,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": true,
+        "tests": 27,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "unpaid_shipped_orders",
+    "op": "not_in_filters_nulls",
+    "site": 0,
+    "sql": "SELECT order_id, amount FROM orders WHERE NOT order_id IN (SELECT order_id FROM payments WHERE NOT order_id IS NULL) AND status = 'shipped'",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 11,
+        "arm": "random"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": true,
+        "tests": 16,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 7,
+        "arm": "mix"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": true,
+        "tests": 7,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 21,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 9,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 7,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "customers_without_orders",
+    "op": "is_null_to_eq_null",
+    "site": 0,
+    "sql": "SELECT c.cust_id FROM customers AS c LEFT JOIN orders AS o ON o.cust_id = c.cust_id WHERE o.order_id = NULL",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "zeros_signs"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "customers_without_orders",
+    "op": "join_eq_to_nullsafe",
+    "site": 0,
+    "sql": "SELECT c.cust_id FROM customers AS c LEFT JOIN orders AS o ON o.cust_id IS NOT DISTINCT FROM c.cust_id WHERE o.order_id IS NULL",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "customers_without_orders",
+    "op": "left_to_inner_join",
+    "site": 0,
+    "sql": "SELECT c.cust_id FROM customers AS c JOIN orders AS o ON o.cust_id = c.cust_id WHERE o.order_id IS NULL",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "empty"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "boundaries"
+      }
+    ]
+  },
+  {
+    "query": "net_amount",
+    "op": "int_div_swap",
+    "site": 0,
+    "sql": "SELECT order_id, amount * (1 - COALESCE(discount, 0) DIV 100) AS net FROM orders WHERE amount > 100",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 9,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 25,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 13,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "empty"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "net_amount",
+    "op": "boundary_off_by_one",
+    "site": 0,
+    "sql": "SELECT order_id, amount * (1 - COALESCE(discount, 0) / 100) AS net FROM orders WHERE amount >= 100",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "zeros_signs"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "boundaries"
+      }
+    ]
+  },
+  {
+    "query": "net_amount",
+    "op": "drop_coalesce",
+    "site": 0,
+    "sql": "SELECT order_id, amount * (1 - discount / 100) AS net FROM orders WHERE amount > 100",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 14,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 11,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 17,
+        "arm": "mix"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "boundaries"
+      }
+    ]
+  },
+  {
+    "query": "orders_per_customer",
+    "op": "count_col_to_star",
+    "site": 0,
+    "sql": "SELECT c.cust_id, COUNT(*) AS n_orders FROM customers AS c LEFT JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "zeros_signs"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "boundaries"
+      }
+    ]
+  },
+  {
+    "query": "orders_per_customer",
+    "op": "join_eq_to_nullsafe",
+    "site": 0,
+    "sql": "SELECT c.cust_id, COUNT(o.order_id) AS n_orders FROM customers AS c LEFT JOIN orders AS o ON o.cust_id IS NOT DISTINCT FROM c.cust_id GROUP BY c.cust_id",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "orders_per_customer",
+    "op": "left_to_inner_join",
+    "site": 0,
+    "sql": "SELECT c.cust_id, COUNT(o.order_id) AS n_orders FROM customers AS c JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "boundaries"
+      }
+    ]
+  },
+  {
+    "query": "monthly_revenue",
+    "op": "flip_null_order",
+    "site": 0,
+    "sql": "SELECT DATE_TRUNC('MONTH', order_date) AS m, SUM(amount) AS rev FROM orders GROUP BY 1 ORDER BY 1",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "payment_ratio",
+    "op": "drop_nullif_guard",
+    "site": 0,
+    "sql": "SELECT o.order_id, SUM(p.paid) / o.amount AS ratio FROM orders AS o JOIN payments AS p ON p.order_id = o.order_id GROUP BY o.order_id, o.amount",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 11,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "zeros_signs"
+      },
+      {
+        "found": true,
+        "tests": 11,
+        "arm": "zeros_signs"
+      },
+      {
+        "found": true,
+        "tests": 12,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "payment_ratio",
+    "op": "int_div_swap",
+    "site": 0,
+    "sql": "SELECT o.order_id, SUM(p.paid) DIV NULLIF(o.amount, 0) AS ratio FROM orders AS o JOIN payments AS p ON p.order_id = o.order_id GROUP BY o.order_id, o.amount",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "zeros_signs"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "boundaries"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "boundaries"
+      }
+    ]
+  },
+  {
+    "query": "payment_ratio",
+    "op": "join_eq_to_nullsafe",
+    "site": 0,
+    "sql": "SELECT o.order_id, SUM(p.paid) / NULLIF(o.amount, 0) AS ratio FROM orders AS o JOIN payments AS p ON p.order_id IS NOT DISTINCT FROM o.order_id GROUP BY o.order_id, o.amount",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "value_band",
+    "op": "boundary_off_by_one",
+    "site": 0,
+    "sql": "SELECT order_id, CASE WHEN amount > 1000 THEN 'high' WHEN amount >= 100 THEN 'mid' ELSE 'low' END AS band FROM orders",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 9,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "value_band",
+    "op": "boundary_off_by_one",
+    "site": 1,
+    "sql": "SELECT order_id, CASE WHEN amount >= 1000 THEN 'high' WHEN amount > 100 THEN 'mid' ELSE 'low' END AS band FROM orders",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "zeros_signs"
+      },
+      {
+        "found": true,
+        "tests": 7,
+        "arm": "boundaries"
+      }
+    ]
+  },
+  {
+    "query": "segment_counts",
+    "op": "count_col_to_star",
+    "site": 0,
+    "sql": "SELECT segment, COUNT(*) AS n, COUNT(*) AS with_limit FROM customers GROUP BY segment",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "rank_orders",
+    "op": "flip_null_order",
+    "site": 0,
+    "sql": "SELECT order_id, cust_id, RANK() OVER (PARTITION BY cust_id ORDER BY amount DESC) AS rk FROM orders",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "rank_orders",
+    "op": "rank_vs_row_number",
+    "site": 0,
+    "sql": "SELECT order_id, cust_id, ROW_NUMBER() OVER (PARTITION BY cust_id ORDER BY amount DESC NULLS FIRST) AS rk FROM orders",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 23,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": true,
+        "tests": 9,
+        "arm": "zeros_signs"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "first_order",
+    "op": "flip_null_order",
+    "site": 0,
+    "sql": "SELECT cust_id, order_id FROM (SELECT cust_id, order_id, ROW_NUMBER() OVER (PARTITION BY cust_id ORDER BY order_date, order_id NULLS LAST) AS rn FROM orders) AS t WHERE rn = 1",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "first_order",
+    "op": "flip_null_order",
+    "site": 1,
+    "sql": "SELECT cust_id, order_id FROM (SELECT cust_id, order_id, ROW_NUMBER() OVER (PARTITION BY cust_id ORDER BY order_date NULLS LAST, order_id) AS rn FROM orders) AS t WHERE rn = 1",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "first_order",
+    "op": "rank_vs_row_number",
+    "site": 0,
+    "sql": "SELECT cust_id, order_id FROM (SELECT cust_id, order_id, RANK() OVER (PARTITION BY cust_id ORDER BY order_date NULLS LAST, order_id NULLS LAST) AS rn FROM orders) AS t WHERE rn = 1",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "days_to_pay",
+    "op": "join_eq_to_nullsafe",
+    "site": 0,
+    "sql": "SELECT p.pay_id, DATEDIFF(DAY, o.order_date, p.pay_date) AS days FROM payments AS p JOIN orders AS o ON o.order_id IS NOT DISTINCT FROM p.order_id",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "north_regions",
+    "op": "drop_upper",
+    "site": 0,
+    "sql": "SELECT region AS r, COUNT(*) AS n FROM customers WHERE region LIKE 'n%' GROUP BY 1",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 9,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "strings"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "north_regions",
+    "op": "like_to_ilike",
+    "site": 0,
+    "sql": "SELECT UPPER(region) AS r, COUNT(*) AS n FROM customers WHERE region ILIKE 'n%' GROUP BY 1",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 10,
+        "arm": "strings"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "h2_2025_orders",
+    "op": "between_exclusive_end",
+    "site": 0,
+    "sql": "SELECT COUNT(*) AS n FROM orders WHERE (order_date >= CAST('2025-06-01' AS DATE) AND order_date < CAST('2025-12-31' AS DATE))",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "credit_utilisation",
+    "op": "int_div_swap",
+    "site": 0,
+    "sql": "SELECT c.cust_id, ROUND(SUM(o.amount) DIV c.credit_limit * 100, 1) AS util_pct FROM customers AS c JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id, c.credit_limit",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "boundaries"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "boundaries"
+      }
+    ]
+  },
+  {
+    "query": "credit_utilisation",
+    "op": "join_eq_to_nullsafe",
+    "site": 0,
+    "sql": "SELECT c.cust_id, ROUND(SUM(o.amount) / c.credit_limit * 100, 1) AS util_pct FROM customers AS c JOIN orders AS o ON o.cust_id IS NOT DISTINCT FROM c.cust_id GROUP BY c.cust_id, c.credit_limit",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "credit_utilisation",
+    "op": "round_half_even",
+    "site": 0,
+    "sql": "SELECT c.cust_id, BROUND(SUM(o.amount) / c.credit_limit * 100, 1) AS util_pct FROM customers AS c JOIN orders AS o ON o.cust_id = c.cust_id GROUP BY c.cust_id, c.credit_limit",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 24,
+        "arm": "zeros_signs"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "avg_discount",
+    "op": "avg_to_sum_over_count",
+    "site": 0,
+    "sql": "SELECT SUM(discount) / COUNT(*) AS avg_disc FROM orders",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 14,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      }
+    ]
+  },
+  {
+    "query": "payment_methods",
+    "op": "drop_count_distinct",
+    "site": 0,
+    "sql": "SELECT COUNT(method) AS m FROM payments",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "mix"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "empty"
+      },
+      {
+        "found": true,
+        "tests": 12,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 10,
+        "arm": "ties"
+      }
+    ]
+  },
+  {
+    "query": "key_accounts",
+    "op": "trim_string_compare",
+    "site": 0,
+    "sql": "SELECT cust_id FROM customers WHERE TRIM(segment) = 'enterprise' UNION SELECT cust_id FROM orders WHERE amount > 1000",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 9,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 12,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 8,
+        "arm": "mix"
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": true,
+        "tests": 8,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "key_accounts",
+    "op": "boundary_off_by_one",
+    "site": 0,
+    "sql": "SELECT cust_id FROM customers WHERE segment = 'enterprise' UNION SELECT cust_id FROM orders WHERE amount >= 1000",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 8,
+        "arm": "ties"
+      }
+    ]
+  },
+  {
+    "query": "key_accounts",
+    "op": "union_to_union_all",
+    "site": 0,
+    "sql": "SELECT cust_id FROM customers WHERE segment = 'enterprise' UNION ALL SELECT cust_id FROM orders WHERE amount > 1000",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 15,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 12,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 28,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 9,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 19,
+        "arm": "boundaries"
+      }
+    ]
+  },
+  {
+    "query": "half_qty",
+    "op": "int_div_swap",
+    "site": 0,
+    "sql": "SELECT order_id, qty / 2 AS half FROM orders WHERE qty > 1",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 15,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      }
+    ]
+  },
+  {
+    "query": "half_qty",
+    "op": "boundary_off_by_one",
+    "site": 0,
+    "sql": "SELECT order_id, qty DIV 2 AS half FROM orders WHERE qty >= 1",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 11,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 10,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      }
+    ]
+  },
+  {
+    "query": "credit_ranking",
+    "op": "flip_null_order",
+    "site": 0,
+    "sql": "SELECT cust_id, credit_limit FROM customers ORDER BY credit_limit, cust_id NULLS LAST",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "random"
+      }
+    ]
+  },
+  {
+    "query": "credit_ranking",
+    "op": "flip_null_order",
+    "site": 1,
+    "sql": "SELECT cust_id, credit_limit FROM customers ORDER BY credit_limit NULLS LAST, cust_id",
+    "sample": {
+      "found": false,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "edge": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ],
+    "bandit": [
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      },
+      {
+        "found": false,
+        "tests": 30,
+        "arm": null
+      }
+    ]
+  },
+  {
+    "query": "repeat_buyers",
+    "op": "boundary_off_by_one",
+    "site": 0,
+    "sql": "SELECT cust_id, COUNT(*) AS n FROM orders GROUP BY cust_id HAVING COUNT(*) > 2",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 6,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 16,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 16,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "random"
+      }
+    ]
+  },
+  {
+    "query": "customer_label",
+    "op": "concat_to_concat_ws",
+    "site": 0,
+    "sql": "SELECT cust_id, CONCAT_WS('', name, '-', region) AS label FROM customers",
+    "sample": {
+      "found": true,
+      "tests": 1
+    },
+    "random": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 3,
+        "arm": "random"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      }
+    ],
+    "edge": [
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 5,
+        "arm": "mix"
+      },
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "mix"
+      }
+    ],
+    "bandit": [
+      {
+        "found": true,
+        "tests": 2,
+        "arm": "nulls"
+      },
+      {
+        "found": true,
+        "tests": 4,
+        "arm": "ties"
+      },
+      {
+        "found": true,
+        "tests": 1,
+        "arm": "random"
+      }
+    ]
+  }
+]

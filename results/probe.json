@@ -1,0 +1,200 @@
+[
+  {
+    "probe": "null_order_asc",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT x FROM (VALUES (1), (NULL), (2)) AS t(x) ORDER BY x",
+    "databricks_sql": "SELECT x FROM VALUES (1), (NULL), (2) AS t(x) ORDER BY x NULLS LAST",
+    "postgres": "[(1,), (2,), (None,)]",
+    "spark": "[(1,), (2,), (None,)]"
+  },
+  {
+    "probe": "null_order_desc",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT x FROM (VALUES (1), (NULL), (2)) AS t(x) ORDER BY x DESC",
+    "databricks_sql": "SELECT x FROM VALUES (1), (NULL), (2) AS t(x) ORDER BY x DESC NULLS FIRST",
+    "postgres": "[(None,), (2,), (1,)]",
+    "spark": "[(None,), (2,), (1,)]"
+  },
+  {
+    "probe": "int_division",
+    "verdict": "DIFF",
+    "why": "different rows: 1 vs 1 rows; only in source [(3.0)]; only in target [(3.5)]",
+    "postgres_sql": "SELECT 7 / 2 AS q",
+    "databricks_sql": "SELECT 7 / 2 AS q",
+    "postgres": "[(3,)]",
+    "spark": "[(3.5,)]"
+  },
+  {
+    "probe": "int_division_cols",
+    "verdict": "DIFF",
+    "why": "different rows: 2 vs 2 rows; only in source [(3.0); (-3.0)]; only in target [(3.5); (-3.5)]",
+    "postgres_sql": "SELECT a / b AS q FROM (VALUES (7, 2), (-7, 2)) AS t(a, b)",
+    "databricks_sql": "SELECT a / b AS q FROM VALUES (7, 2), (-7, 2) AS t(a, b)",
+    "postgres": "[(3,), (-3,)]",
+    "spark": "[(3.5,), (-3.5,)]"
+  },
+  {
+    "probe": "round_half_numeric",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT ROUND(2.5) AS r1, ROUND(-2.5) AS r2",
+    "databricks_sql": "SELECT ROUND(2.5) AS r1, ROUND(-2.5) AS r2",
+    "postgres": "[(Decimal('3'), Decimal('-3'))]",
+    "spark": "[(Decimal('3'), Decimal('-3'))]"
+  },
+  {
+    "probe": "round_half_float",
+    "verdict": "DIFF",
+    "why": "different rows: 1 vs 1 rows; only in source [(2.0)]; only in target [(3.0)]",
+    "postgres_sql": "SELECT ROUND(CAST(2.5 AS DOUBLE PRECISION)) AS r",
+    "databricks_sql": "SELECT ROUND(CAST(2.5 AS DOUBLE)) AS r",
+    "postgres": "[(2.0,)]",
+    "spark": "[(3.0,)]"
+  },
+  {
+    "probe": "div_by_zero",
+    "verdict": "SAME",
+    "why": "both engines raised an error",
+    "postgres_sql": "SELECT 1 / 0 AS d",
+    "databricks_sql": "SELECT 1 / 0 AS d",
+    "postgres": "ERROR: DivisionByZero: division by zero",
+    "spark": "ERROR: ArithmeticException: [DIVIDE_BY_ZERO] Division by zero. Use `try_divide` to tolerate divisor being 0 and return NULL instead. If necessary set \"spark.sql.ansi.e"
+  },
+  {
+    "probe": "int_overflow",
+    "verdict": "SAME",
+    "why": "both engines raised an error",
+    "postgres_sql": "SELECT CAST(2147483647 AS INTEGER) + 1 AS o",
+    "databricks_sql": "SELECT CAST(2147483647 AS INT) + 1 AS o",
+    "postgres": "ERROR: NumericValueOutOfRange: integer out of range",
+    "spark": "ERROR: ArithmeticException: [ARITHMETIC_OVERFLOW] overflow. Use 'try_add' to tolerate overflow and return NULL instead. If necessary set \"spark.sql.ansi.enabled\" to \"f"
+  },
+  {
+    "probe": "not_in_with_null",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT 1 AS hit WHERE 1 NOT IN (SELECT y FROM (VALUES (2), (NULL)) AS s(y))",
+    "databricks_sql": "SELECT 1 AS hit WHERE NOT 1 IN (SELECT y FROM VALUES (2), (NULL) AS s(y))",
+    "postgres": "[]",
+    "spark": "[]"
+  },
+  {
+    "probe": "concat_null",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT 'a' || NULL AS c",
+    "databricks_sql": "SELECT 'a' || NULL AS c",
+    "postgres": "[(None,)]",
+    "spark": "[(None,)]"
+  },
+  {
+    "probe": "string_order_case",
+    "verdict": "DIFF",
+    "why": "order differs at row 0",
+    "postgres_sql": "SELECT s FROM (VALUES ('a'), ('B'), ('b'), ('A')) AS t(s) ORDER BY s",
+    "databricks_sql": "SELECT s FROM VALUES ('a'), ('B'), ('b'), ('A') AS t(s) ORDER BY s NULLS LAST",
+    "postgres": "[('a',), ('A',), ('b',), ('B',)]",
+    "spark": "[('A',), ('B',), ('a',), ('b',)]"
+  },
+  {
+    "probe": "trailing_space_eq",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT CASE WHEN 'a ' = 'a' THEN 1 ELSE 0 END AS eq",
+    "databricks_sql": "SELECT CASE WHEN 'a ' = 'a' THEN 1 ELSE 0 END AS eq",
+    "postgres": "[(0,)]",
+    "spark": "[(0,)]"
+  },
+  {
+    "probe": "substring_zero",
+    "verdict": "DIFF",
+    "why": "different rows: 1 vs 1 rows; only in source [('ab')]; only in target [('abc')]",
+    "postgres_sql": "SELECT SUBSTRING('abcdef' FROM 0 FOR 3) AS s",
+    "databricks_sql": "SELECT SUBSTRING('abcdef', 0, 3) AS s",
+    "postgres": "[('ab',)]",
+    "spark": "[('abc',)]"
+  },
+  {
+    "probe": "extract_dow",
+    "verdict": "DIFF",
+    "why": "different rows: 1 vs 1 rows; only in source [(0.0)]; only in target [(1.0)]",
+    "postgres_sql": "SELECT EXTRACT(DOW FROM DATE '2026-12-13') AS dow",
+    "databricks_sql": "SELECT EXTRACT(DOW FROM CAST('2026-12-13' AS DATE)) AS dow",
+    "postgres": "[(Decimal('0'),)]",
+    "spark": "[(1,)]"
+  },
+  {
+    "probe": "date_minus_date",
+    "verdict": "DIFF",
+    "why": "different rows: 1 vs 1 rows; only in source [(30.0)]; only in target [('30 days, 0:00:00')]",
+    "postgres_sql": "SELECT DATE '2026-12-31' - DATE '2026-12-01' AS days",
+    "databricks_sql": "SELECT CAST('2026-12-31' AS DATE) - CAST('2026-12-01' AS DATE) AS days",
+    "postgres": "[(30,)]",
+    "spark": "[(datetime.timedelta(days=30),)]"
+  },
+  {
+    "probe": "avg_int",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT AVG(x) AS a FROM (VALUES (1), (2)) AS t(x)",
+    "databricks_sql": "SELECT AVG(x) AS a FROM VALUES (1), (2) AS t(x)",
+    "postgres": "[(Decimal('1.5000000000000000'),)]",
+    "spark": "[(1.5,)]"
+  },
+  {
+    "probe": "count_distinct_null",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT COUNT(DISTINCT x) AS c FROM (VALUES (1), (NULL), (1)) AS t(x)",
+    "databricks_sql": "SELECT COUNT(DISTINCT x) AS c FROM VALUES (1), (NULL), (1) AS t(x)",
+    "postgres": "[(1,)]",
+    "spark": "[(1,)]"
+  },
+  {
+    "probe": "cast_bad_int",
+    "verdict": "SAME",
+    "why": "both engines raised an error",
+    "postgres_sql": "SELECT CAST('12abc' AS INTEGER) AS i",
+    "databricks_sql": "SELECT CAST('12abc' AS INT) AS i",
+    "postgres": "ERROR: InvalidTextRepresentation: invalid input syntax for type integer: \"12abc\"",
+    "spark": "ERROR: NumberFormatException: [CAST_INVALID_INPUT] The value '12abc' of the type \"STRING\" cannot be cast to \"INT\" because it is malformed. Correct the value as per the"
+  },
+  {
+    "probe": "mod_negative",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT -7 % 3 AS m",
+    "databricks_sql": "SELECT -7 % 3 AS m",
+    "postgres": "[(-1,)]",
+    "spark": "[(-1,)]"
+  },
+  {
+    "probe": "greatest_null",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT GREATEST(1, NULL, 3) AS g",
+    "databricks_sql": "SELECT GREATEST(1, NULL, 3) AS g",
+    "postgres": "[(3,)]",
+    "spark": "[(3,)]"
+  },
+  {
+    "probe": "like_case",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT CASE WHEN 'ABC' LIKE 'a%' THEN 1 ELSE 0 END AS l",
+    "databricks_sql": "SELECT CASE WHEN 'ABC' LIKE 'a%' THEN 1 ELSE 0 END AS l",
+    "postgres": "[(0,)]",
+    "spark": "[(0,)]"
+  },
+  {
+    "probe": "bool_and_null",
+    "verdict": "SAME",
+    "why": "",
+    "postgres_sql": "SELECT (NULL AND FALSE) AS b1, (NULL OR TRUE) AS b2",
+    "databricks_sql": "SELECT (NULL AND FALSE) AS b1, (NULL OR TRUE) AS b2",
+    "postgres": "[(False, True)]",
+    "spark": "[(False, True)]"
+  }
+]

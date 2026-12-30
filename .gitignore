@@ -1,0 +1,19 @@
+# environments and builds
+.venv/
+__pycache__/
+*.pyc
+web/node_modules/
+web/dist/
+
+# generated data and local databases
+data/
+lakehouse/
+.pgdata/
+results/*.db
+results/*.db-*
+*.log
+
+# secrets
+.env
+.env.*
+
